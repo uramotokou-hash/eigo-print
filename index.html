@@ -886,7 +886,8 @@ const ro=new ResizeObserver(()=>{if($('#fc').classList.contains('on'))fcWord()})
 let TTS=null,VOICE=null;
 if(window.claude&&window.claude.use)window.claude.use('tts').then(t=>{TTS=t}).catch(()=>{});
 const VPREF=[/Google US English/i,/Samantha/i,/(Aria|Jenny|Guy|Ava|Andrew|Emma).*Natural/i,/Natural/i,/Google UK English Female/i,/Microsoft (Zira|Mark|David)/i,/Karen|Daniel|Moira|Alex|Tessa/i];
-function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang));for(const r of VPREF){const v=vs.find(v=>r.test(v.name));if(v)return v}return vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){return null}}
+const NOVELTY=/Albert|Bad News|Bahh|Bells|Boing|Bubbles|Cellos|Good News|Jester|Organ|Superstar|Trinoids|Whisper|Wobble|Zarvox|Junior|Ralph|Fred|Eddy|Flo|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley|ささやき|オルガン|スーパースター|トリノイド|ベル|道化|震え/i;
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en([-_]|$)/i.test(v.lang)&&!NOVELTY.test(v.name));for(const r of VPREF){const v=vs.find(v=>r.test(v.name));if(v)return v}return vs.find(v=>/en[-_]US/i.test(v.lang))||vs[0]||null}catch(e){return null}}
 if('speechSynthesis' in window){VOICE=pickVoice();speechSynthesis.onvoiceschanged=()=>{VOICE=pickVoice()}}
 const SPOKEN={'P.E.':'P. E.','the U.K.':'the U. K.','Mt. Fuji':'Mount Fuji'};
 function spokenText(it){if(it.cat==='abc'){const L=it.en.split(' ')[0];return `${L}. ${it.ja}.`}return SPOKEN[it.en]||it.en}
